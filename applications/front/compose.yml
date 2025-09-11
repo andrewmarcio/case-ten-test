@@ -1,0 +1,12 @@
+services:
+  tasks-frontend:
+    container_name: tasks-frontend
+    image: tasks-frontend
+    command: pnpm run dev
+    build:
+      context: .
+    tty: true
+    ports:
+      - "3001:5173"
+    volumes:
+      - ./:/app
