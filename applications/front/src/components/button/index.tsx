@@ -1,11 +1,7 @@
+import type { ColorVariants } from "@types/variants";
 import type React from "react";
 import { twMerge } from "tailwind-merge";
 import { tv } from "tailwind-variants";
-
-type ColorVariants = 
-| 'base'
-| 'info'
-| 'success'
 
 type ButtonProps = React.ComponentProps<'button'> & {
     color?: ColorVariants
