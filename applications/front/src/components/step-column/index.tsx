@@ -1,4 +1,4 @@
-import type { ColorVariants } from "@types/variants";
+import type { ColorVariants } from "types/variants";
 import type React from "react";
 import { twMerge } from "tailwind-merge";
 import { tv } from "tailwind-variants";
@@ -49,9 +49,9 @@ const Header = ({ children }: React.PropsWithChildren) => {
   );
 };
 
-const Content = ({ children }: React.PropsWithChildren) => {
+const Content = ({ children, ...props }: React.PropsWithChildren<React.ComponentProps<'div'>>) => {
   return (
-    <div className="flex flex-col gap-2 p-2! overflow-y-auto no-scrollbar">
+    <div className="flex flex-col flex-1 gap-2 p-2! overflow-y-auto no-scrollbar" {...props}>
       {children}
     </div>
   );

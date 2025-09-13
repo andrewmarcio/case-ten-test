@@ -1,8 +1,8 @@
 import type React from "react";
 
-const Container = ({ children }: React.PropsWithChildren) => {
+const Container = ({ children, ...props }: React.PropsWithChildren<React.ComponentProps<'article'>>) => {
   return (
-    <article className="w-full h-fit p-2! rounded-xl shadow-md cursor-pointer bg-white">
+    <article className="w-full h-fit p-2! rounded-xl shadow-md cursor-pointer bg-white" {...props}>
       {children}
     </article>
   );

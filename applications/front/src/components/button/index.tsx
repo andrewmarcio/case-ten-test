@@ -1,4 +1,4 @@
-import type { ColorVariants } from "@types/variants";
+import type { ColorVariants } from "types/variants";
 import type React from "react";
 import { twMerge } from "tailwind-merge";
 import { tv } from "tailwind-variants";
