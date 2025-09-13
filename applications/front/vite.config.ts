@@ -16,7 +16,7 @@ export default defineConfig({
         replacement: path.resolve(__dirname, "src/components"),
       },
       {
-        find: "@types",
+        find: "types",
         replacement: path.resolve(__dirname, "src/types"),
       },
     ],
