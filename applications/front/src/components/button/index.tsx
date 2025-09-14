@@ -13,9 +13,9 @@ const buttonVariant = (className?: string) => tv({
     `),
     variants: {
         color: {
-            base: 'border-[#34495e99] text-[#34495e] hover:bg-[#34495eB3] hover:text-white',
-            info: 'border-[#2980b999] text-[#2980b9] hover:bg-[#3498dbB3] hover:text-white',
-            success: 'border-[#2ecc7199] text-[#27ae60] hover:bg-[#2ecc71B3] hover:text-white'
+            base: 'border-[#34495e99] text-[#34495e] hover:bg-[#34495eB3] hover:border-solid hover:text-white',
+            info: 'border-[#2980b999] text-[#2980b9] hover:bg-[#3498dbB3] hover:border-solid hover:text-white',
+            success: 'border-[#2ecc7199] text-[#27ae60] hover:bg-[#2ecc71B3] hover:border-solid hover:text-white'
         }
     },
     defaultVariants: {
