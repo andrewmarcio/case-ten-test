@@ -10,7 +10,7 @@ type StepColumnContainerProps = React.ComponentProps<"div"> & {
 const stepContainerVariant = (className?: string) =>
   tv({
     base: twMerge(
-      "flex flex-col max-w-[21rem] md:max-w-[25.75rem] w-100 min-h-full shadow-sm rounded-lg bg-[#fff] overflow-hidden rounded-[1.25rem]",
+      "flex flex-col max-w-[21rem] md:max-w-[25.75rem] w-100 min-h-full shadow-xl/20 rounded-lg bg-[#fff] overflow-hidden rounded-[1.25rem]",
       className
     ),
     variants: {
