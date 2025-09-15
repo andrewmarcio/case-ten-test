@@ -18,21 +18,27 @@ async function fetchTasks(step: Steps): Promise<ITask[]> {
 }
 
 async function updateTasks(step: Steps, tasks: ITask[]) {
-  const request = await fetch(
-    `${import.meta.env.VITE_API_URL}/by-status-list/${step}`,
-    {
-      method: "PATCH",
-      headers: {
-        Accept: "application/json",
-        "Content-type": "application/json",
-      },
-      body: JSON.stringify({
-        list: tasks,
-      }),
-    }
-  );
+  try {
+    const request = await fetch(
+      `${import.meta.env.VITE_API_URL}/by-status-list/${step}`,
+      {
+        method: "PATCH",
+        headers: {
+          Accept: "application/json",
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          list: tasks,
+        }),
+      }
+    );
 
-  return await request.json();
+    if (request.status !== 200) throw new Error("Erro to update tasks");
+
+    return await request.json();
+  } catch (error) {
+    throw new Error((error as any).message);
+  }
 }
 
 export function useTasksManager() {
