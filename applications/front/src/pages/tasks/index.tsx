@@ -1,12 +1,16 @@
 import type { StepsColumnsProps } from "types/steps";
-import { useDragAndDrop } from "../../hooks/use-drag-and-drop";
-import { Page } from "@components/page";
-import { SearchContainer } from "@components/search-container";
+import { useDragAndDrop } from "@hooks/use-drag-and-drop";
+import {
+  Badge,
+  Button,
+  Input,
+  Page,
+  Search,
+  SearchContainer,
+  StepColumn,
+  Todo,
+} from "@components";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
-import { StepColumn } from "@components/step-column";
-import { Badge } from "@components/badge";
-import { Todo } from "@components/todo-card";
-import { Button } from "@components/button";
 import type { ITask } from "types/task";
 
 const TasksPage = () => {
@@ -34,12 +38,12 @@ const TasksPage = () => {
   ];
 
   return (
-    <Page.Container className="flex-col bg-[#ecf0f1]">
+    <Page.Container className="flex-col bg-[#ecf0f1] md:px-20!">
       <nav className="h-[5rem] p-2"></nav>
       <SearchContainer>
-        <input
-          type="text"
-          className="w-full p-2! md:max-w-[25rem] h-[2rem] border rounded-md border-gray-500 bg-[#fff]"
+        <Input
+          className="md:max-w-[25rem]"
+          Icon={<Search className="w-5 h-5" fill="#2c3e50" />}
         />
       </SearchContainer>
       <Page.Content className="flex flex-1 h-100! pt-2!">
