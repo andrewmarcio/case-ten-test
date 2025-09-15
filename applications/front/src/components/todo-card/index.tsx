@@ -6,10 +6,10 @@ const Container = ({
   isLoading,
   ...props
 }: React.PropsWithChildren<
-  React.ComponentProps<"article"> & { isLoading?: boolean }
+  React.ComponentProps<"div"> & { isLoading?: boolean }
 >) => {
   return (
-    <div className="w-fit h-fit relative overflow-hidden rounded-xl">
+    <div className="w-fit h-fit relative overflow-hidden rounded-xl" {...props}>
       {isLoading && (
         <div className="absolute flex w-full h-full items-center justify-center z-1 bg-[#ecf0f180]">
           <Spinner className="w-8 h-8" fill="#2c3e50" />
@@ -17,7 +17,6 @@ const Container = ({
       )}
       <article
         className="w-full h-fit p-2! rounded-xl shadow-md cursor-pointer bg-white relative"
-        {...props}
       >
         {children}
       </article>
