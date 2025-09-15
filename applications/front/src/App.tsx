@@ -1,10 +1,14 @@
-function App() {
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { TasksPage } from "./pages/tasks";
 
+const queryClient = new QueryClient()
+
+function App() {
   return (
-    <h1 className="text-3xl font-bold underline">
-      Hello world!
-    </h1>
-  )
+    <QueryClientProvider client={queryClient}>
+      <TasksPage />
+    </QueryClientProvider>
+  );
 }
 
-export default App
+export default App;
