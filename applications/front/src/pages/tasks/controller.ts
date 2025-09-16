@@ -1,0 +1,33 @@
+import type { TaskModalRef } from "@components/task-modal";
+import { useCallback, useRef } from "react";
+import type { Steps } from "types/steps";
+
+function useTasksPageController() {
+  const detailModalRef = useRef<TaskModalRef>(null);
+  const createModalRef = useRef<TaskModalRef>(null);
+
+  const handleOpenDetails = useCallback(
+    (id: string, step: Steps) => () => {
+      detailModalRef.current?.setStep(step)
+      detailModalRef.current?.show();
+    },
+    []
+  );
+
+  const handleOpenCreate = useCallback(
+    (step: Steps) => () => {
+      createModalRef.current?.setStep(step)
+      createModalRef.current?.show();
+    },
+    []
+  );
+
+  return {
+    detailModalRef,
+    createModalRef,
+    handleOpenCreate,
+    handleOpenDetails,
+  };
+}
+
+export { useTasksPageController };

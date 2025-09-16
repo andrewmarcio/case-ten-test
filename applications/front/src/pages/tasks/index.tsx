@@ -5,16 +5,25 @@ import {
   Button,
   Input,
   Page,
-  Search,
   SearchContainer,
   StepColumn,
   Todo,
 } from "@components";
+import { CheckList, Search } from "@components/icons";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import type { ITask } from "types/task";
+import { TaskModal } from "@components/task-modal";
+import { useTasksPageController } from "./controller";
 
 const TasksPage = () => {
   const { state, onDragEnd } = useDragAndDrop();
+
+  const {
+    detailModalRef,
+    createModalRef,
+    handleOpenCreate,
+    handleOpenDetails,
+  } = useTasksPageController();
 
   const steps: StepsColumnsProps[] = [
     {
@@ -38,12 +47,20 @@ const TasksPage = () => {
   ];
 
   return (
-    <Page.Container className="flex-col bg-[#ecf0f1] md:px-20!">
-      <nav className="h-[5rem] p-2"></nav>
+    <Page.Container className="flex-col bg-[#ffffff] md:px-20!">
+      <nav className="flex items-center justify-center md:justify-start h-[5rem] px-4! mb-4!">
+        <img
+          width={330}
+          height={120}
+          className="w-[10rem] h-[3.5rem]  md:w-[12.5rem] md:h-[3.5rem]"
+          src="https://ten.com.br/hs-fs/hubfs/Logo-horizontal-sem-espa%C3%A7o.png?width=330&height=120&name=Logo-horizontal-sem-espa%C3%A7o.png"
+          aria-label="Logo"
+        />
+      </nav>
       <SearchContainer>
         <Input
           className="md:max-w-[25rem]"
-          Icon={<Search className="w-5 h-5" fill="#2c3e50" />}
+          icon={<Search className="w-5 h-5" />}
         />
       </SearchContainer>
       <Page.Content className="flex flex-1 h-100! pt-2!">
@@ -74,17 +91,21 @@ const TasksPage = () => {
                                 {...provided.dragHandleProps}
                                 style={provided.draggableProps.style}
                                 isLoading={tasks.loading}
+                                onClick={handleOpenDetails(tasks.id, step.key)}
                               >
-                                <Todo.Title
-                                  text={`${tasks.title} - ${tasks.id}`}
-                                />
+                                <Todo.Title text={tasks.title} />
+                                <CheckList className="w-[1.25rem]" />
                               </Todo.Container>
                             )}
                           </Draggable>
                         ))}
                       </StepColumn.Content>
                       <div className="flex p-2! w-full">
-                        <Button className="border-dashed" color={step.variant}>
+                        <Button
+                          className="border-dashed"
+                          color={step.variant}
+                          onClick={handleOpenCreate(step.key)}
+                        >
                           <span>+</span>
                           <span>Add new task</span>
                         </Button>
@@ -97,6 +118,8 @@ const TasksPage = () => {
           </DragDropContext>
         </div>
       </Page.Content>
+      <TaskModal.Detail ref={detailModalRef} title="Task detail" />
+      <TaskModal.Create ref={createModalRef} title="Create a new task" />
     </Page.Container>
   );
 };
