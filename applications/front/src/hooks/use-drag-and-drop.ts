@@ -7,7 +7,7 @@ import { useTasksManager } from "./use-task-manager";
 type StateProps = Record<Steps, ITask[]>;
 
 function useDragAndDrop() {
-  const { state, setState, isLoading } = useTasksManager();
+  const { state, setState, isLoading, handleSearch } = useTasksManager();
 
   const [optimisticState, setOptimisticState] =
     useOptimistic<StateProps>(state);
@@ -102,8 +102,9 @@ function useDragAndDrop() {
 
   return {
     state: optimisticState,
-    onDragEnd,
     isLoading,
+    onDragEnd,
+    handleSearch
   };
 }
 

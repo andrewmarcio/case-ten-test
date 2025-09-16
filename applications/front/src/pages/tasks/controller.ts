@@ -3,13 +3,13 @@ import { useCallback, useRef } from "react";
 import type { Steps } from "types/steps";
 
 function useTasksPageController() {
-  const detailModalRef = useRef<TaskModalRef>(null);
+  const updateModalRef = useRef<TaskModalRef>(null);
   const createModalRef = useRef<TaskModalRef>(null);
 
   const handleOpenDetails = useCallback(
     (id: string, step: Steps) => () => {
-      detailModalRef.current?.setStep(step)
-      detailModalRef.current?.show();
+      updateModalRef.current?.setStep(step)
+      updateModalRef.current?.show();
     },
     []
   );
@@ -23,7 +23,7 @@ function useTasksPageController() {
   );
 
   return {
-    detailModalRef,
+    updateModalRef,
     createModalRef,
     handleOpenCreate,
     handleOpenDetails,

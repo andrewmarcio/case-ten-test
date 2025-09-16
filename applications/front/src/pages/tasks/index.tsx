@@ -16,10 +16,10 @@ import { TaskModal } from "@components/task-modal";
 import { useTasksPageController } from "./controller";
 
 const TasksPage = () => {
-  const { state, onDragEnd } = useDragAndDrop();
+  const { state, onDragEnd, handleSearch } = useDragAndDrop();
 
   const {
-    detailModalRef,
+    updateModalRef,
     createModalRef,
     handleOpenCreate,
     handleOpenDetails,
@@ -61,6 +61,7 @@ const TasksPage = () => {
         <Input
           className="md:max-w-[25rem]"
           icon={<Search className="w-5 h-5" />}
+          onChange={handleSearch}
         />
       </SearchContainer>
       <Page.Content className="flex flex-1 h-100! pt-2!">
@@ -118,8 +119,8 @@ const TasksPage = () => {
           </DragDropContext>
         </div>
       </Page.Content>
-      <TaskModal.Detail ref={detailModalRef} title="Task detail" />
       <TaskModal.Create ref={createModalRef} title="Create a new task" />
+      <TaskModal.Update ref={updateModalRef} title="Task detail" />
     </Page.Container>
   );
 };
