@@ -76,8 +76,6 @@ export function useTasksManager() {
       }
     },
     onSuccess: (updatedState) => {
-      console.log({ created: updatedState.created.body });
-
       const cleanedState: StateProps = Object.fromEntries(
         Object.entries(updatedState).map(([step, tasks]) => [
           step,
@@ -89,8 +87,7 @@ export function useTasksManager() {
         queryClient.setQueryData(["tasks", step], cleanedState[step]);
       }
     },
-    onError: (err) => {
-      console.error("Erro ao atualizar tarefas:", err);
+    onError: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
     },
   });

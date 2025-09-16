@@ -9,7 +9,7 @@ const Container = ({
   React.ComponentProps<"div"> & { isLoading?: boolean }
 >) => {
   return (
-    <div className="w-fit h-fit relative overflow-hidden rounded-xl" {...props}>
+    <div className="w-full h-fit relative overflow-hidden rounded-xl" {...props}>
       {isLoading && (
         <div className="absolute flex w-full h-full items-center justify-center z-1 bg-[#ecf0f180]">
           <Spinner className="w-8 h-8" fill="#2c3e50" />

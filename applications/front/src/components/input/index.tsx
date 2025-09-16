@@ -1,23 +1,33 @@
 import { twMerge } from "tailwind-merge";
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
-  Icon?: React.ReactElement;
+  icon?: React.ReactElement;
+  label?: string;
 };
 
 export const Input: React.FC<InputProps> = ({ className, ...props }) => {
   return (
-    <div
-      className={twMerge(
-        "flex flex-row w-full h-[2.25rem] border rounded-xl border-[#95a5a6] bg-[#fff] transition has-[input:focus]:border-[#34495e]! overflow-hidden",
-        className
+    <div className="flex flex-col">
+      {props?.label && (
+        <label className="text-[0.875rem] text-[#2c3e50] font-bold">{props.label}</label>
       )}
-    >
-      {props.Icon && <div className="flex justify-center items-center p-1!">{props.Icon}</div>}
-      <input
-        type="text"
-        className={"w-full h-full p-2! outline-none text-[#2c3e50]"}
-        {...props}
-      />
+      <div
+        className={twMerge(
+          "flex flex-row w-full h-[2.25rem] border rounded-xl border-[#95a5a680] bg-[#fff] transition has-[input:focus]:shadow-md! has-[input:focus]:border-[#34495e]! overflow-hidden",
+          className
+        )}
+      >
+        {props.icon && (
+          <div className="flex justify-center items-center p-1!">
+            {props.icon}
+          </div>
+        )}
+        <input
+          type="text"
+          className={"w-full h-full p-2! outline-none text-[#2c3e50]"}
+          {...props}
+        />
+      </div>
     </div>
   );
 };
