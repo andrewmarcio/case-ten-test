@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Steps } from "types/steps";
 import type { ITask } from "types/task";
 import { useDebounce } from "./use-debounce";
+import { useOptimistic } from "./use-optimistic";
 
 type StateProps = Record<Steps, ITask[]>;
 
@@ -15,6 +16,10 @@ async function fetchTasks(step: Steps): Promise<ITask[]> {
     }
   );
   return await request.json();
+}
+
+function reorderList(list: ITask[]) {
+  return list.sort((a, b) => a.index - b.index);
 }
 
 async function updateTasks(step: Steps, tasks: ITask[]) {
@@ -32,25 +37,6 @@ async function updateTasks(step: Steps, tasks: ITask[]) {
 
   if (request.status !== 200) throw new Error("Erro ao atualizar tasks");
   return await request.json();
-}
-
-function useOptimistic<T>(initialState: T) {
-  const [optimisticState, setOptimisticState] = useState<T>(initialState);
-  const [rollbackState, setRollbackState] = useState<T>(initialState);
-
-  const setOptimistic = (updater: (prev: T) => T) => {
-    setRollbackState(optimisticState);
-    setOptimisticState(updater);
-  };
-
-  const rollback = () => setOptimisticState(rollbackState);
-
-  return {
-    optimisticState,
-    setOptimistic,
-    rollback,
-    setState: setOptimisticState,
-  };
 }
 
 export function useTasksManager() {
@@ -72,7 +58,11 @@ export function useTasksManager() {
   });
 
   const originalState: StateProps = useMemo(
-    () => ({ created, active, finished }),
+    () => ({
+      created: reorderList(created),
+      active: reorderList(active),
+      finished: reorderList(finished),
+    }),
     [created, active, finished]
   );
 
