@@ -8,7 +8,7 @@ type Steps =
 
 type StepsColumnsProps = {
   variant: ColorVariants;
-  key: string;
+  key: Steps;
   title: string;
   list: ITask[];
 };
