@@ -7,7 +7,7 @@ RUN corepack enable && corepack prepare pnpm@10.15.1 --activate
 
 WORKDIR /app
 
-COPY ./tasks/backend/ ./
+COPY ./applications/backend/ ./
 
 RUN pnpm install
 
@@ -21,7 +21,7 @@ RUN corepack enable && corepack prepare pnpm@10.15.1 --activate
 
 WORKDIR /app
 
-COPY ./tasks/backend/package*.json ./
+COPY ./applications/backend/package*.json ./
 RUN pnpm install --prod
 
 COPY --from=builder /app/dist ./dist

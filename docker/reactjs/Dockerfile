@@ -9,7 +9,7 @@ WORKDIR /app
 ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
 
-COPY ./tasks/frontend/ .
+COPY ./applications/frontend/ .
 RUN pnpm install
 
 RUN pnpm run build
