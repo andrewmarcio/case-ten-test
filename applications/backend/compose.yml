@@ -1,0 +1,18 @@
+services:
+  tasks-backend:
+    container_name: tasks-backend
+    image: tasks-backend
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    tty: true
+    volumes:
+      - .:/app
+    networks:
+      - tasks-network
+
+networks:
+  tasks-network:
+    external: true
+    name: tasks-network
