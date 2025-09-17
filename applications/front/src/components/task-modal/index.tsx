@@ -1,29 +1,41 @@
 import { Button, Dialog, Input, Textarea, type DialogRef } from "@components";
 import { Check, CheckList, Edit } from "@components/icons";
 import React, { useImperativeHandle, useRef, useState } from "react";
-import { FormProvider, useForm, useFormContext } from "react-hook-form";
+import { FormProvider, useFormContext } from "react-hook-form";
 import type { Steps } from "types/steps";
 import {
   type ICreateTaskControllerProps,
   type ICreateTaskControllerReturn,
+  type IUpdateTaskControllerProps,
+  type IUpdateTaskControllerReturn,
 } from "./controller";
 
 export type TaskModalRef = DialogRef & {
   getStep(): Steps;
+  getTaskId(): string;
   setStep(step: Steps): void;
+  setTaskId(id: string): void;
 };
 
 type TaskModalProps = {
   title?: string;
-  step?: Steps; // Adicionamos para poder renderizar botão de finalizar
-  onFinishTask?: () => void; // callback para finalizar task
+  step?: Steps;
   ref?: React.Ref<TaskModalRef>;
+  onClose?: () => void;
 };
 
 type CreateTaskModalProps = TaskModalProps & {
   controller: (
     props: ICreateTaskControllerProps
   ) => ICreateTaskControllerReturn;
+};
+
+type UpdateTaskModalProps = TaskModalProps & {
+  taskId?: string;
+  selectedStep?: Steps;
+  controller: (
+    props: IUpdateTaskControllerProps
+  ) => IUpdateTaskControllerReturn;
 };
 
 const Container = ({
@@ -33,6 +45,7 @@ const Container = ({
 }: React.PropsWithChildren<TaskModalProps>) => {
   const dialogRef = useRef<DialogRef>(null);
   const [step, setStep] = useState<Steps>(props.step ?? "created");
+  const [taskId, setTaskId] = useState<string>("");
 
   useImperativeHandle(
     ref,
@@ -40,14 +53,19 @@ const Container = ({
       show: () => dialogRef.current?.show(),
       close: () => dialogRef.current?.close(),
       getStep: () => step,
+      getTaskId: () => taskId,
       setStep: (newStep: Steps) => setStep(newStep),
+      setTaskId: (id: string) => {
+        setTaskId(id);
+      },
     }),
-    [step]
+    [step, taskId]
   );
 
   return (
     <Dialog
       ref={dialogRef}
+      onClose={props.onClose}
       header={
         <div className="flex flex-row gap-2 items-center">
           <CheckList className="w-[1.5rem] max-h-[1.5rem]" />
@@ -80,51 +98,81 @@ const BaseContainer = ({ isEditing }: { isEditing?: boolean }) => {
   );
 };
 
-const UpdateContainer = (props: TaskModalProps) => {
-  const [isEditing, setIsEditing] = useState(false);
-  const methods = useForm();
+const UpdateContainer = (props: UpdateTaskModalProps) => {
+  const {
+    methods,
+    isEditing,
+    isLoading,
+    onSubmit,
+    handleClose,
+    setIsEditing,
+    handleFinished,
+  } = props.controller({
+    modalRef: props.ref as React.RefObject<TaskModalRef>,
+    tasksId: props.taskId,
+    selectedStep: props.selectedStep,
+  });
 
   return (
-    <Container {...props}>
+    <Container onClose={handleClose} {...props}>
       <FormProvider {...methods}>
         <div className="flex flex-col gap-4">
           <BaseContainer isEditing={isEditing} />
-          <footer className="flex justify-between items-center mt-2!">
-            <div className="flex gap-2">
-              {!isEditing && (
-                <Button
-                  type="button"
-                  color="info"
-                  onClick={() => setIsEditing(true)}
-                >
-                  <Edit className="w-4 h-4" />
-                  Edit
-                </Button>
-              )}
-              {props.step &&
-                ["created", "active"].includes(props.step) &&
-                props?.onFinishTask && (
+          {props.selectedStep !== "finished" && (
+            <footer className="flex justify-end items-center mt-2!">
+              <div className="flex gap-2">
+                {!isEditing && (
                   <Button
+                    className="w-30!"
                     type="button"
-                    color="success"
-                    onClick={props.onFinishTask}
+                    color="base"
+                    constrained
+                    onClick={setIsEditing(true)}
                   >
-                    <Check className="w-4 h-4" />
-                    Done
+                    <Edit className="w-4 h-4" fill="#fff" />
+                    Edit
                   </Button>
                 )}
-            </div>
+                {!isEditing &&
+                  props.selectedStep &&
+                  ["created", "active"].includes(props.selectedStep) && (
+                    <Button
+                      className="w-30!"
+                      type="button"
+                      color="success"
+                      constrained
+                      onClick={handleFinished}
+                    >
+                      <Check className="w-4 h-4" fill="#fff" />
+                      Done
+                    </Button>
+                  )}
+              </div>
 
-            {isEditing && (
-              <Button
-                color="success"
-                type="submit"
-                onClick={methods.handleSubmit(() => setIsEditing(false))}
-              >
-                Update
-              </Button>
-            )}
-          </footer>
+              {isEditing && (
+                <div className="flex gap-2">
+                  <Button
+                    className="w-30!"
+                    color="base"
+                    type="button"
+                    constrained
+                    onClick={setIsEditing(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    className="w-30!"
+                    color="success"
+                    type="submit"
+                    constrained
+                    onClick={methods.handleSubmit(onSubmit)}
+                  >
+                    Update
+                  </Button>
+                </div>
+              )}
+            </footer>
+          )}
         </div>
       </FormProvider>
     </Container>
@@ -144,6 +192,7 @@ const CreateContainer = (props: CreateTaskModalProps) => {
           <Button
             color="success"
             type="submit"
+            constrained
             onClick={methods.handleSubmit(onSubmit)}
           >
             Save

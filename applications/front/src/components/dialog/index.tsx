@@ -9,6 +9,7 @@ type DialogRef = {
 type DialogProps = Omit<React.ComponentProps<"dialog">, "ref"> & {
   header?: React.ReactElement;
   ref?: React.Ref<DialogRef>;
+  onClose?: () => void;
 };
 
 const Dialog = ({
@@ -24,7 +25,8 @@ const Dialog = ({
 
   const handleClose = useCallback(() => {
     dialogRef.current?.close();
-  }, []);
+    props.onClose?.();
+  }, [props]);
 
   useImperativeHandle(
     ref,

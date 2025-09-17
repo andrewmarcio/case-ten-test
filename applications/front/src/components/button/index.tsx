@@ -5,32 +5,54 @@ import { tv } from "tailwind-variants";
 
 type ButtonProps = React.ComponentProps<"button"> & {
   color?: ColorVariants;
+  constrained?: boolean; // New prop
 };
 
 const buttonVariant = (className?: string) =>
   tv({
     base: twMerge(
       className,
-      `
-        w-full flex gap-3 justify-center items-center h-10 px-2 text border-2 rounded-[0.75rem] font-bold cursor-pointer transition
-    `
+      `w-full flex gap-3 justify-center items-center h-10 px-2 text border-2 rounded-[0.75rem] font-bold cursor-pointer transition`
     ),
     variants: {
       color: {
-        base: "border-[#34495e99] text-[#34495e] hover:bg-[#34495eB3] hover:border-solid hover:text-white focus:border-solid",
-        info: "border-[#2980b999] text-[#2980b9] hover:bg-[#3498dbB3] hover:border-solid hover:text-white focus:border-solid",
+        base: "border-[#34495e] text-[#34495e] hover:bg-[#34495eB3] hover:border-solid hover:text-white focus:border-solid",
+        info: "border-[#2980b9] text-[#2980b9] hover:bg-[#3498dbB3] hover:border-solid hover:text-white focus:border-solid",
         success:
-          "border-[#2ecc7199] text-[#27ae60] hover:bg-[#2ecc71B3] hover:border-solid hover:text-white focus:border-solid",
+          "border-[#2ecc71] text-[#27ae60] hover:bg-[#2ecc71B3] hover:border-solid hover:text-white focus:border-solid",
+      },
+      constrained: {
+        true: "",
+        false: "",
       },
     },
+    compoundVariants: [
+      {
+        constrained: true,
+        color: "base",
+        class: "bg-[#34495e] border-[#34495e] text-white",
+      },
+      {
+        constrained: true,
+        color: "info",
+        class: "bg-[#2980b9] border-[#2980b9] text-white",
+      },
+      {
+        constrained: true,
+        color: "success",
+        class: "bg-[#2ecc71] border-[#2ecc71] text-white",
+      },
+    ],
     defaultVariants: {
       color: "base",
+      constrained: false,
     },
   });
 
 const Button = ({
   className,
   color,
+  constrained,
   children,
   ...props
 }: React.PropsWithChildren<ButtonProps>) => {
@@ -38,6 +60,7 @@ const Button = ({
     <button
       className={buttonVariant(className)({
         color,
+        constrained,
       })}
       role="button"
       {...props}

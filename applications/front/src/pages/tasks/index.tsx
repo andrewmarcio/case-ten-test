@@ -14,12 +14,17 @@ import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import type { ITask } from "types/task";
 import { TaskModal } from "@components/task-modal";
 import { useTasksPageController } from "./controller";
-import { useCreateTasksController } from "@components/task-modal/controller";
+import {
+  useCreateTasksController,
+  useUpdateTasksController,
+} from "@components/task-modal/controller";
 
 const TasksPage = () => {
   const { state, onDragEnd, handleSearch } = useDragAndDrop();
 
   const {
+    selectedStep,
+    selectedTaskId,
     updateModalRef,
     createModalRef,
     handleOpenCreate,
@@ -95,7 +100,7 @@ const TasksPage = () => {
                                 isLoading={tasks.loading}
                                 onClick={handleOpenDetails(tasks.id, step.key)}
                               >
-                                <Todo.Title text={tasks.title+tasks.id} />
+                                <Todo.Title text={tasks.title} />
                                 <CheckList className="w-[1.25rem]" />
                               </Todo.Container>
                             )}
@@ -120,8 +125,18 @@ const TasksPage = () => {
           </DragDropContext>
         </div>
       </Page.Content>
-      <TaskModal.Create ref={createModalRef} title="Create a new task" controller={useCreateTasksController} />
-      <TaskModal.Update ref={updateModalRef} title="Task detail" />
+      <TaskModal.Create
+        ref={createModalRef}
+        title="Create a new task"
+        controller={useCreateTasksController}
+      />
+      <TaskModal.Update
+        taskId={selectedTaskId}
+        selectedStep={selectedStep}
+        ref={updateModalRef}
+        title="Task detail"
+        controller={useUpdateTasksController}
+      />
     </Page.Container>
   );
 };
