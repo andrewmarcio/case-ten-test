@@ -1,0 +1,27 @@
+services:
+  tasks-app-api:
+    container_name: tasks-app-api
+    image: tasks-app-api
+    build:
+      context: .
+      dockerfile: ./docker/nestjs/Dockerfile
+    networks:
+      - tasks-app-network
+
+  tasks-nginx:
+    container_name: tasks-nginx
+    image: tasks-nginx
+    build:
+      context: .
+      dockerfile: ./docker/reactjs/Dockerfile
+      args:
+        - VITE_API_URL=http://tasks-app-api:3000
+    ports:
+      - "3001:80"
+    networks:
+      - tasks-app-network
+    depends_on:
+      - tasks-app-api
+    
+networks:
+  tasks-app-network:
