@@ -11,21 +11,21 @@ describe('Button Component', () => {
   it('should apply base color variant by default', () => {
     render(<Button>Default Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('border-[#34495e99]');
+    expect(button).toHaveClass('border-[#34495e]');
     expect(button).toHaveClass('text-[#34495e]');
   });
 
   it('should apply info color variant', () => {
     render(<Button color="info">Info Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('border-[#2980b999]');
+    expect(button).toHaveClass('border-[#2980b9]');
     expect(button).toHaveClass('text-[#2980b9]');
   });
 
   it('should apply success color variant', () => {
     render(<Button color="success">Success Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('border-[#2ecc7199]');
+    expect(button).toHaveClass('border-[#2ecc71]');
     expect(button).toHaveClass('text-[#27ae60]');
   });
 

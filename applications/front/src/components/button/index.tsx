@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 
 type ButtonProps = React.ComponentProps<"button"> & {
   color?: ColorVariants;
-  constrained?: boolean; // New prop
+  constrained?: boolean;
 };
 
 const buttonVariant = (className?: string) =>
@@ -23,6 +23,10 @@ const buttonVariant = (className?: string) =>
       },
       constrained: {
         true: "",
+        false: "",
+      },
+      disabled: {
+        true: "opacity-50 cursor-not-allowed pointer-events-none bg-gray-200 border-gray-300 text-gray-400 hover:bg-gray-200 hover:text-gray-400",
         false: "",
       },
     },
@@ -46,6 +50,7 @@ const buttonVariant = (className?: string) =>
     defaultVariants: {
       color: "base",
       constrained: false,
+      disabled: false,
     },
   });
 
@@ -53,6 +58,7 @@ const Button = ({
   className,
   color,
   constrained,
+  disabled,
   children,
   ...props
 }: React.PropsWithChildren<ButtonProps>) => {
@@ -61,8 +67,10 @@ const Button = ({
       className={buttonVariant(className)({
         color,
         constrained,
+        disabled,
       })}
       role="button"
+      disabled={disabled}
       {...props}
     >
       {children}

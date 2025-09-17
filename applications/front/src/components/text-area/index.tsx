@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { twMerge } from "tailwind-merge";
 
 type textareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -8,7 +9,10 @@ const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
   return (
     <div className="flex flex-col">
       {props?.label && (
-        <label className="text-[0.875rem] text-[#2c3e50] font-bold" htmlFor={props.id || 'textarea-id'}>
+        <label
+          className="text-[0.875rem] text-[#2c3e50] font-bold"
+          htmlFor={props.id || "textarea-id"}
+        >
           {props.label}
         </label>
       )}
@@ -18,10 +22,17 @@ const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
           className
         )}
         {...props}
-        id={props.id || 'textarea-id'}
+        id={props.id || "textarea-id"}
       />
     </div>
   );
 };
 
-export { Textarea };
+const TextareaSkeleton = memo(() => (
+  <div className="flex flex-col w-full gap-[0.125rem]">
+    <div className="h-5 w-24 mb-2 rounded-xl bg-gray-200 animate-pulse" /> {/* label skeleton */}
+    <div className="w-full h-35 rounded-xl bg-gray-200 animate-pulse" /> {/* textarea skeleton */}
+  </div>
+));
+
+export { Textarea, TextareaSkeleton };

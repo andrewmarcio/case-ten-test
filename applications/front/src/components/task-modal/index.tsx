@@ -1,4 +1,12 @@
-import { Button, Dialog, Input, Textarea, type DialogRef } from "@components";
+import {
+  Button,
+  Dialog,
+  Input,
+  InputSkeleton,
+  Textarea,
+  TextareaSkeleton,
+  type DialogRef,
+} from "@components";
 import { Check, CheckList, Edit } from "@components/icons";
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { FormProvider, useFormContext } from "react-hook-form";
@@ -78,8 +86,22 @@ const Container = ({
   );
 };
 
-const BaseContainer = ({ isEditing }: { isEditing?: boolean }) => {
+const BaseContainer = ({
+  isEditing,
+  loading,
+}: {
+  isEditing?: boolean;
+  loading?: boolean;
+}) => {
   const methods = useFormContext();
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-4 pt-4!">
+        <InputSkeleton />
+        <TextareaSkeleton />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-4 pt-4!">
       <Input
@@ -117,7 +139,7 @@ const UpdateContainer = (props: UpdateTaskModalProps) => {
     <Container onClose={handleClose} {...props}>
       <FormProvider {...methods}>
         <div className="flex flex-col gap-4">
-          <BaseContainer isEditing={isEditing} />
+          <BaseContainer {...{ isEditing, loading: isLoading }} />
           {props.selectedStep !== "finished" && (
             <footer className="flex justify-end items-center mt-2!">
               <div className="flex gap-2">
@@ -128,6 +150,7 @@ const UpdateContainer = (props: UpdateTaskModalProps) => {
                     color="base"
                     constrained
                     onClick={setIsEditing(true)}
+                    disabled={isLoading}
                   >
                     <Edit className="w-4 h-4" fill="#fff" />
                     Edit
@@ -142,6 +165,7 @@ const UpdateContainer = (props: UpdateTaskModalProps) => {
                       color="success"
                       constrained
                       onClick={handleFinished}
+                      disabled={isLoading}
                     >
                       <Check className="w-4 h-4" fill="#fff" />
                       Done
@@ -157,6 +181,7 @@ const UpdateContainer = (props: UpdateTaskModalProps) => {
                     type="button"
                     constrained
                     onClick={setIsEditing(false)}
+                    disabled={isLoading}
                   >
                     Cancel
                   </Button>
@@ -166,6 +191,7 @@ const UpdateContainer = (props: UpdateTaskModalProps) => {
                     type="submit"
                     constrained
                     onClick={methods.handleSubmit(onSubmit)}
+                    disabled={isLoading}
                   >
                     Update
                   </Button>
