@@ -1,5 +1,5 @@
 import { pathsToModuleNameMapper } from 'ts-jest';
-import config from './tsconfig.json' with { type: 'json' };
+import config from './tsconfig.json';
 
 export default {
   preset: 'ts-jest',

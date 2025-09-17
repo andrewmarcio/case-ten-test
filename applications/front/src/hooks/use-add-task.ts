@@ -13,8 +13,6 @@ export function useAddTask({ createTask }: IUseAddTaskProps) {
     mutationFn: ({ step, task }: { step: Steps; task: Partial<ITask> }) =>
       createTask(step, task),
     onMutate: async ({ step, task }) => {
-      console.log({ task });
-
       await queryClient.cancelQueries({ queryKey: ["tasks", step] });
 
       const previousTasks = queryClient.getQueryData<ITask[]>(["tasks", step]);
@@ -31,9 +29,7 @@ export function useAddTask({ createTask }: IUseAddTaskProps) {
 
       return { previousTasks };
     },
-    onError: (err, variables, context) => {
-      console.log({ prev: context?.previousTasks });
-
+    onError: (_, variables, context) => {
       if (context?.previousTasks) {
         queryClient.setQueryData(
           ["tasks", variables.step],

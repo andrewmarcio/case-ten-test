@@ -7,8 +7,8 @@ import { useDragAndDrop } from "../use-drag-and-drop";
 
 jest.mock("@services/tasks.service", () => ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  fetchTasks: jest.fn(async (step: string) => Promise.resolve([])),
-  updateTasks: jest.fn(async (step: string, tasks: ITask[]) =>
+  fetchTasks: jest.fn(async (_: string) => Promise.resolve([])),
+  updateTasks: jest.fn(async (_: string, tasks: ITask[]) =>
     Promise.resolve(tasks)
   ),
 }));
