@@ -1,5 +1,18 @@
 # Case Ten Test - Aplicação de Gerenciamento de Tarefas
 
+<div align="center">
+  <img src="https://ten.com.br/hs-fs/hubfs/Logo-horizontal-sem-espa%C3%A7o.png?width=330&height=120&name=Logo-horizontal-sem-espa%C3%A7o.png" alt="Ten Company Logo" width="330" height="120" />
+</div>
+
+<div align="center">
+  
+  ![MIT License](https://img.shields.io/badge/License-MIT-green.svg)
+  ![React](https://img.shields.io/badge/React-19-blue)
+  ![NestJS](https://img.shields.io/badge/NestJS-11-red)
+  ![Docker](https://img.shields.io/badge/Docker-Ready-blue)
+  
+</div>
+
 ## 📋 Sobre o Projeto
 
 Este é um projeto fullstack para gerenciamento de tarefas (Todo List) desenvolvido com **NestJS** no backend e **React** no frontend, utilizando **Docker** para containerização e facilitar o deployment.
@@ -32,7 +45,7 @@ Este é um projeto fullstack para gerenciamento de tarefas (Todo List) desenvolv
 
 ```
 case-ten-test/
-├── compose.yml                    # Orquestração dos containers
+├── compose.yml                   # Orquestração dos containers
 ├── docker/                       # Configurações Docker
 │   ├── nestjs/Dockerfile         # Dockerfile do backend
 │   ├── reactjs/Dockerfile        # Dockerfile do frontend
