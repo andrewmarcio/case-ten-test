@@ -39,6 +39,7 @@ const Button = ({
       className={buttonVariant(className)({
         color,
       })}
+      role="button"
       {...props}
     >
       {children}

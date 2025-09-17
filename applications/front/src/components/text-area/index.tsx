@@ -8,7 +8,7 @@ const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
   return (
     <div className="flex flex-col">
       {props?.label && (
-        <label className="text-[0.875rem] text-[#2c3e50] font-bold">
+        <label className="text-[0.875rem] text-[#2c3e50] font-bold" htmlFor={props.id || 'textarea-id'}>
           {props.label}
         </label>
       )}
@@ -18,6 +18,7 @@ const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
           className
         )}
         {...props}
+        id={props.id || 'textarea-id'}
       />
     </div>
   );

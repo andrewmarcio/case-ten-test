@@ -3,11 +3,15 @@ import { useCallback, useOptimistic, useTransition } from "react";
 import type { Steps } from "types/steps";
 import type { ITask } from "types/task";
 import { useTasksManager } from "./use-task-manager";
+import { fetchTasks, updateTasks } from "@services/tasks.service";
 
 type StateProps = Record<Steps, ITask[]>;
 
 function useDragAndDrop() {
-  const { state, setState, isLoading, handleSearch } = useTasksManager();
+  const { state, setState, isLoading, handleSearch } = useTasksManager({
+    fetchTasks,
+    updateTasks,
+  });
 
   const [optimisticState, setOptimisticState] =
     useOptimistic<StateProps>(state);
@@ -104,7 +108,9 @@ function useDragAndDrop() {
     state: optimisticState,
     isLoading,
     onDragEnd,
-    handleSearch
+    handleSearch,
+    reorder,
+    move
   };
 }
 

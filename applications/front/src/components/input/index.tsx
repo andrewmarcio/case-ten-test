@@ -9,7 +9,7 @@ export const Input: React.FC<InputProps> = ({ className, ...props }) => {
   return (
     <div className="flex flex-col">
       {props?.label && (
-        <label className="text-[0.875rem] text-[#2c3e50] font-bold">{props.label}</label>
+        <label className="text-[0.875rem] text-[#2c3e50] font-bold" htmlFor={props.id || 'input-text-id'}>{props.label}</label>
       )}
       <div
         className={twMerge(
@@ -26,6 +26,7 @@ export const Input: React.FC<InputProps> = ({ className, ...props }) => {
           type="text"
           className={"w-full h-full p-2! outline-none text-[#2c3e50]"}
           {...props}
+          id={props.id || 'input-text-id'}
         />
       </div>
     </div>

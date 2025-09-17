@@ -23,6 +23,10 @@ export default defineConfig({
         find: "@hooks",
         replacement: path.resolve(__dirname, "src/hooks"),
       },
+      {
+        find: "@services",
+        replacement: path.resolve(__dirname, "src/services"),
+      },
     ],
   },
 })

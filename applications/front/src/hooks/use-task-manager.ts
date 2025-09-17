@@ -7,39 +7,19 @@ import { useOptimistic } from "./use-optimistic";
 
 type StateProps = Record<Steps, ITask[]>;
 
-async function fetchTasks(step: Steps): Promise<ITask[]> {
-  const request = await fetch(
-    `${import.meta.env.VITE_API_URL}/by-status/${step}`,
-    {
-      method: "GET",
-      headers: { Accept: "application/json" },
-    }
-  );
-  return await request.json();
+interface IUseTasksManagerProps {
+  fetchTasks: (step: Steps) => Promise<ITask[]>;
+  updateTasks: (step: Steps, tasks: ITask[]) => Promise<ITask[]>;
 }
 
 function reorderList(list: ITask[]) {
   return list.sort((a, b) => a.index - b.index);
 }
 
-async function updateTasks(step: Steps, tasks: ITask[]) {
-  const request = await fetch(
-    `${import.meta.env.VITE_API_URL}/by-status-list/${step}`,
-    {
-      method: "PATCH",
-      headers: {
-        Accept: "application/json",
-        "Content-type": "application/json",
-      },
-      body: JSON.stringify({ list: tasks }),
-    }
-  );
-
-  if (request.status !== 200) throw new Error("Erro ao atualizar tasks");
-  return await request.json();
-}
-
-export function useTasksManager() {
+export function useTasksManager({
+  fetchTasks,
+  updateTasks,
+}: IUseTasksManagerProps) {
   const queryClient = useQueryClient();
 
   const { data: created = [] } = useQuery({
