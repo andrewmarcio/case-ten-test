@@ -10,17 +10,10 @@ export class InMemoryRepository<T> implements GenericRepository<T> {
   async findOne(filters: Record<keyof T, any>): Promise<T | undefined> {
     return new Promise((resolve) => {
       const data = this.data?.find((item) => {
-        let itemHash = '';
-        const filterHash = Object.entries<any>(filters)
-          ?.map(([key, value]) => {
-            itemHash += `${key}-${item[key]}`;
-            return `${key}-${value}`;
-          })
-          .join('');
-
-        console.log({ itemHash, filterHash });
-
-        return itemHash === filterHash;
+        const filterKeys = Object.keys(filters);
+        return filterKeys.every((key) => {
+          return item[key] === filters[key];
+        });
       });
       resolve(data);
     });

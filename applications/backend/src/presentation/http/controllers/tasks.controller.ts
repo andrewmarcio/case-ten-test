@@ -2,6 +2,7 @@ import { AppError } from '@core/erros/app-error';
 import { StoreTaskDTO } from '@core/task/dto/store-task.dto';
 import { UpdateTaskDTO } from '@core/task/dto/update-task.dto';
 import { TaskService } from '@core/task/task.service';
+import { Task } from '@core/task/tasks.entity';
 import { TaskStatuses } from '@core/task/tasks.enum';
 import {
   Body,
@@ -76,7 +77,7 @@ export class TasksControlller {
   @Patch('by-status-list/:status')
   async updateByStatus(
     @Param('status') status: TaskStatuses,
-    @Body('list') list: any,
+    @Body('list') list: Task[],
   ) {
     return await this.service.updateByStatus(status, list || []);
   }
