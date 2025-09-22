@@ -12,14 +12,21 @@ import { useForm, type UseFormReturn } from "react-hook-form";
 import type { ITask } from "types/task";
 import type { TaskModalRef } from ".";
 import type { Steps } from "types/steps";
+import {
+  CreateTaskSchema,
+  UpdateTaskSchema,
+  type CreateTaskInput,
+  type UpdateTaskInput,
+} from "@validations/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export interface ICreateTaskControllerProps {
   modalRef?: React.RefObject<TaskModalRef>;
 }
 export interface ICreateTaskControllerReturn {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  methods: UseFormReturn<FormValues, any, FormValues>;
-  onSubmit: (data: FormValues) => void;
+  methods: UseFormReturn<CreateTaskInput, any, CreateTaskInput>;
+  onSubmit: (data: CreateTaskInput) => void;
 }
 
 export interface IUpdateTaskControllerProps {
@@ -29,23 +36,20 @@ export interface IUpdateTaskControllerProps {
 }
 export interface IUpdateTaskControllerReturn {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  methods: UseFormReturn<ITask, any, ITask>;
+  methods: UseFormReturn<UpdateTaskInput, any, UpdateTaskInput>;
   isEditing: boolean;
   isLoading: boolean;
   handleClose: () => void;
   setIsEditing: (value: boolean) => () => void;
-  onSubmit: (data: ITask) => void;
+  onSubmit: (data: UpdateTaskInput) => void;
   handleFinished: () => Promise<void>;
-}
-interface FormValues {
-  title: string;
-  description: string;
 }
 
 function useCreateTasksController({
   modalRef,
 }: ICreateTaskControllerProps): ICreateTaskControllerReturn {
-  const methods = useForm<FormValues>({
+  const methods = useForm<CreateTaskInput>({
+    resolver: zodResolver(CreateTaskSchema),
     defaultValues: {
       title: "",
       description: "",
@@ -53,7 +57,7 @@ function useCreateTasksController({
   });
   const addTask = useAddTask({ createTask });
 
-  const onSubmit = (data: FormValues) => {
+  const onSubmit = (data: CreateTaskInput) => {
     addTask.mutate({
       step: modalRef?.current?.getStep() || "created",
       task: {
@@ -78,7 +82,8 @@ function useUpdateTasksController({
 }: IUpdateTaskControllerProps): IUpdateTaskControllerReturn {
   const [isEditing, setIsEditing] = useState(false);
 
-  const methods = useForm<ITask>({
+  const methods = useForm<UpdateTaskInput>({
+    resolver: zodResolver(UpdateTaskSchema),
     defaultValues: {
       id: "",
       title: "",
@@ -98,12 +103,10 @@ function useUpdateTasksController({
 
   const updateTaskMutation = useMutation({
     mutationFn: async (updatedData: ITask) => {
-      if (tasksId) return await updateTask(tasksId, updatedData);
-      return Promise.reject("No task ID");
+      if (!tasksId) return Promise.reject("No task ID");
+      return await updateTask(tasksId, updatedData);
     },
     onSuccess: (updatedTask: ITask) => {
-      console.log({updatedTask});
-      
       queryClient.invalidateQueries({
         queryKey: ["tasks", updatedTask.status],
       });
@@ -132,8 +135,6 @@ function useUpdateTasksController({
 
   const onSubmit = useCallback(
     (data: ITask) => {
-      console.log({ data });
-      
       updateTaskMutation.mutate(data);
       modalRef?.current?.close();
     },
@@ -142,7 +143,14 @@ function useUpdateTasksController({
 
   useEffect(() => {
     if (task) {
-      methods.reset(task);
+      const { description, title, id, index, status } = task;
+      methods.reset({
+        description,
+        title,
+        id,
+        index,
+        status,
+      } as UpdateTaskInput);
     }
   }, [task, methods]);
 
