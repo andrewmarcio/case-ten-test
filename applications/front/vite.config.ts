@@ -6,6 +6,9 @@ import * as path from 'path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    outDir: 'dist',
+  },
   server: {
     host: '0.0.0.0'
   },
@@ -26,6 +29,10 @@ export default defineConfig({
       {
         find: "@services",
         replacement: path.resolve(__dirname, "src/services"),
+      },
+      {
+        find: "@validations",
+        replacement: path.resolve(__dirname, "src/validations"),
       },
     ],
   },
