@@ -94,6 +94,8 @@ const BaseContainer = ({
   loading?: boolean;
 }) => {
   const methods = useFormContext();
+  const { formState: { errors } } = methods;
+  
   if (loading) {
     return (
       <div className="flex flex-col gap-4 pt-4!">
@@ -109,12 +111,14 @@ const BaseContainer = ({
         label="Title"
         placeholder="task title"
         disabled={!isEditing}
+        error={errors.title?.message as string}
       />
       <Textarea
         {...methods?.register("description")}
         label="Description"
         rows={10}
         disabled={!isEditing}
+        error={errors.description?.message as string}
       />
     </div>
   );
