@@ -1,12 +1,15 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   icon?: React.ReactElement;
   label?: string;
+  error?: string;
 };
 
-const Input = ({ className, ...props }: InputProps) => {
+const Input = ({ className, error, ...props }: InputProps) => {
+  const hasError = useMemo(() => !!error, [error]);
+  
   return (
     <div className="flex flex-col">
       {props?.label && (
@@ -19,7 +22,10 @@ const Input = ({ className, ...props }: InputProps) => {
       )}
       <div
         className={twMerge(
-          "flex flex-row w-full h-[2.25rem] border rounded-xl border-[#95a5a680] bg-[#fff] transition has-[input:focus]:shadow-md! has-[input:focus]:border-[#34495e]! overflow-hidden",
+          "flex flex-row w-full h-[2.25rem] border rounded-xl transition has-[input:focus]:shadow-md! overflow-hidden",
+          hasError 
+            ? "border-red-500 bg-red-50 has-[input:focus]:border-red-600!" 
+            : "border-[#95a5a680] bg-[#fff] has-[input:focus]:border-[#34495e]!",
           className
         )}
       >
@@ -30,11 +36,19 @@ const Input = ({ className, ...props }: InputProps) => {
         )}
         <input
           type="text"
-          className={"w-full h-full p-2! outline-none text-[#2c3e50]"}
+          className={twMerge(
+            "w-full h-full p-2! outline-none",
+            hasError ? "text-red-700" : "text-[#2c3e50]"
+          )}
           {...props}
           id={props.id || "input-text-id"}
         />
       </div>
+      {hasError && (
+        <span className="text-red-500 text-sm mt-1 px-1">
+          {error}
+        </span>
+      )}
     </div>
   );
 };

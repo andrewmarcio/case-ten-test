@@ -1,11 +1,14 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 type textareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label?: string;
+  error?: string;
 };
 
-const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
+const Textarea: React.FC<textareaProps> = ({ className, error, ...props }) => {
+  const hasError = useMemo(() => !!error, [error]);
+  
   return (
     <div className="flex flex-col">
       {props?.label && (
@@ -18,12 +21,20 @@ const Textarea: React.FC<textareaProps> = ({ className, ...props }) => {
       )}
       <textarea
         className={twMerge(
-          "flex flex-row w-full p-2! rounded-xl border border-[#95a5a680] bg-[#fff] transition focus:shadow-lg! focus:border-[#34495e]! overflow-hidden outline-none text-[#2c3e50]",
+          "flex flex-row w-full p-2! rounded-xl border transition overflow-hidden outline-none",
+          hasError 
+            ? "border-red-500 bg-red-50 text-red-700 focus:shadow-lg! focus:border-red-600!" 
+            : "border-[#95a5a680] bg-[#fff] text-[#2c3e50] focus:shadow-lg! focus:border-[#34495e]!",
           className
         )}
         {...props}
         id={props.id || "textarea-id"}
       />
+      {hasError && (
+        <span className="text-red-500 text-sm mt-1 px-1">
+          {error}
+        </span>
+      )}
     </div>
   );
 };
