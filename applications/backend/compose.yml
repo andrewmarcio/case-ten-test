@@ -2,6 +2,7 @@ services:
   tasks-backend:
     container_name: tasks-backend
     image: tasks-backend
+    command: pnpm run start:dev
     build:
       context: .
     ports:
